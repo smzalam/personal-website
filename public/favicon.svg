@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="shine" cx="36%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#555"/>
+      <stop offset=".4" stop-color="#1a1a1a"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="29.5" fill="url(#shine)" stroke="#f2f5ee" stroke-width="2.5"/>
+  <ellipse cx="21" cy="14.5" rx="8" ry="4" fill="#fff" opacity=".28" transform="rotate(-32 21 14.5)"/>
+  <text x="32" y="41.5" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="25" letter-spacing="-1" fill="#fff">SZ</text>
+</svg>
