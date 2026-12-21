@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Syed Alam</title>
+    <meta name="claude:search"
+        content="A personal website for a backend and data engineer. The first screen is a football tactics board where each past job is a player and the career path is drawn as a passing move toward goal. Below are work highlights set like a match report, projects, and links. A developer portfolio or personal homepage.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --pitch: #1d4d34;
+            --turf: #24603f;
+            --chalk: #f2f5ee;
+            --bg: light-dark(#f7f9f4, #12301f);
+            --ink: light-dark(#13261b, #e9efe6);
+            --soft: light-dark(#4d6156, #a9bcaf);
+            --line: light-dark(#d5ddd2, #2b4d39);
+            --kit: #ff7a3d
+        }
+
+        :root[data-theme=light] {
+            color-scheme: light
+        }
+
+        :root[data-theme=dark] {
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box;
+            min-width: 0
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 17px/1.6 Barlow, system-ui, sans-serif;
+            overflow-x: clip
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Barlow Condensed", Barlow, sans-serif;
+            font-weight: 700;
+            line-height: 1.05;
+            margin: 0
+        }
+
+        a {
+            color: inherit
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--kit);
+            outline-offset: 3px;
+            border-radius: 4px
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <style>
+        .hero {
+            background: var(--pitch);
+            color: var(--chalk)
+        }
+
+        .hero nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .hero nav b {
+            font: 700 22px "Barlow Condensed", sans-serif;
+            letter-spacing: .01em
+        }
+
+        .hero nav div {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap
+        }
+
+        .hero nav a {
+            text-decoration: none;
+            font-weight: 500;
+            opacity: .85;
+            padding: 10px 0
+        }
+
+        .hero nav a:hover {
+            opacity: 1;
+            text-decoration: underline
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: 40px;
+            align-items: center;
+            padding: 28px 0 56px
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 6vw, 64px)
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 30em;
+            color: #d7e4d8;
+            margin: 18px 0 26px
+        }
+
+        .btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            min-height: 46px;
+            padding: 0 20px;
+            border-radius: 999px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid var(--chalk)
+        }
+
+        .btn.main {
+            background: var(--kit);
+            border-color: var(--kit);
+            color: #1b1208
+        }
+
+        .board {
+            width: 100%;
+            height: auto;
+            display: block
+        }
+
+        .cap {
+            font-size: 14px;
+            color: #b9cdbd;
+            margin-top: 10px
+        }
+
+        @media(max-width:860px) {
+            .grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 24px
+            }
+        }
+    </style>
+    <header class="hero">
+        <div class="wrap">
+            <nav>
+                <b>Syed Alam</b>
+                <div><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">Off the clock</a></div>
+            </nav>
+            <div class="grid">
+                <div>
+                    <h1>I build backend systems and data pipelines.</h1>
+                    <p>Five co-ops moving, cleaning and querying data at scale. Graduating in April 2027 and starting a
+                        full-time backend or platform role from May.</p>
+                    <div class="btns">
+                        <a class="btn main" href="https://www.linkedin.com/in/smzalam/">Message me on LinkedIn</a>
+                        <a class="btn" href="https://github.com/smzalam">GitHub</a>
+                    </div>
+                </div>
+                <figure style="margin:0">
+                    <svg class="board" id="board" viewBox="0 0 640 420" role="img" aria-labelledby="bt">
+                        <title id="bt">A tactics board showing five past jobs as players, linked by passes from 2022 to
+                            2026, ending at goal: a full-time role in 2027.</title>
+                        <rect x="0" y="0" width="640" height="420" rx="14" fill="#24603f" />
+                        <g fill="none" stroke="#f2f5ee" stroke-opacity=".55" stroke-width="2">
+                            <rect x="20" y="20" width="600" height="380" rx="4" />
+                            <line x1="320" y1="20" x2="320" y2="400" />
+                            <circle cx="320" cy="210" r="52" />
+                            <rect x="520" y="120" width="100" height="180" />
+                            <rect x="580" y="170" width="40" height="80" />
+                            <rect x="20" y="120" width="100" height="180" />
+                            <path d="M520 168a48 48 0 0 1 0 84" />
+                        </g>
+                        <rect x="620" y="182" width="12" height="56" fill="#f2f5ee" />
+                        <g id="moves"></g>
+                        <g id="players"></g>
+                    </svg>
+                    <figcaption class="cap">The career so far, drawn as a passing move.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </header>
+
+    <style>
+        .sec {
+            padding: 72px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .sec h2 {
+            font-size: clamp(34px, 4.5vw, 46px);
+            margin-bottom: 10px
+        }
+
+        .sec .lede {
+            color: var(--soft);
+            max-width: 36em;
+            margin: 0 0 34px
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+            gap: 24px;
+            padding: 24px 0;
+            border-top: 1px solid var(--line);
+            align-items: baseline
+        }
+
+        .row h3 {
+            font-size: 28px
+        }
+
+        .row .when {
+            color: var(--soft);
+            font-size: 15px;
+            display: block;
+            margin-top: 4px
+        }
+
+        .row p {
+            margin: 0
+        }
+
+        .stat {
+            font: 700 44px/1 "Barlow Condensed", sans-serif;
+            color: var(--kit);
+            text-align: right
+        }
+
+        .stat small {
+            display: block;
+            font: 500 14px/1.3 Barlow, sans-serif;
+            color: var(--soft);
+            margin-top: 6px
+        }
+
+        @media(max-width:760px) {
+            .row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 8px
+            }
+
+            .stat {
+                text-align: left
+            }
+        }
+    </style>
+    <section class="sec" id="work">
+        <div class="wrap">
+            <h2>Match report</h2>
+            <p class="lede">The work I'm proudest of from each co-op. Most of the code is private, so here's what it
+                did.</p>
+            <div id="rows"></div>
+        </div>
+    </section>
+
+    <style>
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px
+        }
+
+        .proj {
+            background: var(--pitch);
+            color: var(--chalk);
+            border-radius: 14px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .proj h3 {
+            font-size: 30px
+        }
+
+        .proj p {
+            margin: 0;
+            color: #d7e4d8
+        }
+
+        .proj .tags {
+            font-size: 14px;
+            color: #b9cdbd
+        }
+
+        .proj a {
+            font-weight: 600;
+            margin-top: auto;
+            padding: 10px 0
+        }
+
+        .proj.wip {
+            background: transparent;
+            color: var(--ink);
+            border: 2px dashed var(--line)
+        }
+
+        .proj.wip p,
+        .proj.wip .tags {
+            color: var(--soft)
+        }
+    </style>
+    <section class="sec" id="projects">
+        <div class="wrap">
+            <h2>Projects</h2>
+            <p class="lede">Things you can open and poke at.</p>
+            <div class="cards">
+                <article class="proj">
+                    <h3>Tripla Arcade</h3>
+                    <p>A daily multiplayer arcade that rotates between Tic Tac Toe, Connect 4 and a typing race, on
+                        odd-shaped boards with walls and power-ups.</p>
+                    <span class="tags">React, Express, Socket.io, Redis, MongoDB</span>
+                    <a href="https://github.com/smzalam/Tripla-Arcade">See the code</a>
+                </article>
+                <article class="proj">
+                    <h3>BattleWrenches</h3>
+                    <p>A board game running on an STM32 microcontroller, written in C.</p>
+                    <span class="tags">C, STM32, embedded</span>
+                    <a href="https://github.com/smzalam/BattleWrenches-Board-Game-STM32">See the code</a>
+                </article>
+                <article class="proj wip">
+                    <h3>Open source: cloud-init</h3>
+                    <p>Adding type annotations to Canonical's cloud-init, the tool that sets up Ubuntu on every major
+                        cloud.</p>
+                    <span class="tags">Python, mypy. In progress</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .about {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: center
+        }
+
+        .about p {
+            font-size: 19px;
+            margin: 0 0 14px;
+            max-width: 32em
+        }
+
+        .mini {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            justify-self: end
+        }
+
+        @media(max-width:760px) {
+            .about {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            .mini {
+                justify-self: start
+            }
+        }
+    </style>
+    <section class="sec" id="about">
+        <div class="wrap about">
+            <div>
+                <h2>Off the clock</h2>
+                <p style="margin-top:16px">I watch way too much sports, and I'm usually the one pausing the game to
+                    figure out why a play worked.</p>
+                <p>It's the same itch as debugging: find the pattern, figure out why it breaks, and fix the setup.</p>
+            </div>
+            <svg class="mini" viewBox="0 0 320 200" role="img"
+                aria-label="A small chalk diagram of a pressing move: three players closing down a ball carrier.">
+                <rect width="320" height="200" rx="12" fill="#1d4d34" />
+                <g fill="none" stroke="#f2f5ee" stroke-opacity=".5" stroke-width="2">
+                    <rect x="12" y="12" width="296" height="176" rx="3" />
+                    <line x1="160" y1="12" x2="160" y2="188" />
+                </g>
+                <g stroke="#ff7a3d" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 7">
+                    <path d="M70 50 Q130 60 180 92" />
+                    <path d="M60 150 Q120 140 178 112" />
+                    <path d="M110 100 L170 102" />
+                </g>
+                <g fill="#ff7a3d">
+                    <circle cx="70" cy="50" r="9" />
+                    <circle cx="60" cy="150" r="9" />
+                    <circle cx="110" cy="100" r="9" />
+                </g>
+                <circle cx="200" cy="102" r="10" fill="#f2f5ee" />
+                <circle cx="214" cy="112" r="4" fill="#f2f5ee" />
+            </svg>
+        </div>
+    </section>
+
+    <style>
+        footer {
+            padding: 40px 0 56px
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        footer div {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap
+        }
+
+        footer a {
+            font-weight: 600;
+            padding: 10px 0
+        }
+
+        footer span {
+            color: var(--soft);
+            font-size: 15px
+        }
+    </style>
+    <footer>
+        <div class="wrap">
+            <span>Syed Alam</span>
+            <div>
+                <a href="https://www.linkedin.com/in/smzalam/">LinkedIn</a>
+                <a href="https://github.com/smzalam">GitHub</a>
+                <a href="https://devpost.com/smzalam/">Devpost</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        {
+            const jobs = [
+                { co: "CFIA", full: "Canadian Food Inspection Agency", role: "Data Systems Developer", when: "Sep 2022 – Dec 2023", yr: "2022–23", x: 110, y: 300, lx: 0, ly: 42, did: "Sped up a model-management reporting framework and built ingestion for 50K+ XML records.", stat: "24h → 2h", sub: "report generation" },
+                { co: "Genellipse", full: "Genellipse", role: "Software Engineering Intern", when: "May – Aug 2024", yr: "2024", x: 215, y: 120, lx: 0, ly: -28, did: "Rebuilt the company site with code splitting and lazy loading, and deployed ML anomaly detection on AWS Lambda.", stat: "", sub: "" },
+                { co: "NiaHealth", full: "NiaHealth", role: "Software Engineering Intern", when: "Jan – Apr 2025", yr: "2025", x: 300, y: 310, lx: 0, ly: 42, did: "Built an LLM pipeline extracting medical PDF data into SQL, and async ingestion for wearable data from 25+ formats.", stat: "70%", sub: "less manual review" },
+                { co: "Kenna", full: "Kenna", role: "Software Engineering Intern", when: "Jan – Apr 2026", yr: "Winter 2026", x: 410, y: 110, lx: 0, ly: -28, did: "Re-architected a monolithic batch engine into modular stored procedures and stateless services.", stat: "6.7×", sub: "faster batch runs" },
+                { co: "Geotab", full: "Geotab", role: "Software Engineering Intern", when: "Sep – Dec 2026", yr: "Fall 2026", x: 500, y: 250, lx: -10, ly: 44, did: "Owned a notification pipeline into BigQuery from design to production, and bounded a hot telematics lookup.", stat: "98%", sub: "fewer database reads" }
+            ];
+            const goal = { x: 612, y: 210 };
+
+            document.getElementById('rows').innerHTML = jobs.slice().reverse().map(j => `
+    <div class="row">
+      <div><h3>${j.full}</h3><span class="when">${j.role}<br>${j.when}</span></div>
+      <p>${j.did}</p>
+      <div class="stat">${j.stat ? j.stat + `<small>${j.sub}</small>` : ""}</div>
+    </div>`).join('');
+
+            const pts = jobs.map(j => [j.x, j.y]).concat([[goal.x, goal.y]]);
+            let d = '';
+            for (let i = 0; i < pts.length - 1; i++) {
+                const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+                const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 26;
+                d += `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="#ff7a3d" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 8" marker-end="url(#ah)"/>`;
+            }
+            document.getElementById('moves').innerHTML =
+                `<defs><marker id="ah" viewBox="0 0 10 10" refX="16" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a3d"/></marker></defs>` + d +
+                `<text x="606" y="110" fill="#f2f5ee" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="20" text-anchor="end">2027: full-time</text>`;
+
+            document.getElementById('players').innerHTML = jobs.map((j, i) => `
+    <g>
+      <circle cx="${j.x}" cy="${j.y}" r="17" fill="#f2f5ee"/>
+      <text x="${j.x}" y="${j.y + 6}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="18" fill="#1d4d34">${i + 1}</text>
+      <text x="${j.x + j.lx}" y="${j.y + j.ly}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="20" fill="#f2f5ee">${j.co}</text>
+      <text x="${j.x + j.lx}" y="${j.y + j.ly + (j.ly > 0 ? 18 : -20)}" text-anchor="middle" font-family="Barlow,sans-serif" font-size="13" fill="#cfe0d2">${j.yr}</text>
+    </g>`).join('');
+        }
+    </script>
+</body>
+
+</html>
