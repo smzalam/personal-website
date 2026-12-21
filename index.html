@@ -4,516 +4,180 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Syed Alam</title>
-    <meta name="claude:search"
-        content="A personal website for a backend and data engineer. The first screen is a football tactics board where each past job is a player and the career path is drawn as a passing move toward goal. Below are work highlights set like a match report, projects, and links. A developer portfolio or personal homepage.">
+    <title>S.M. Zafar</title>
+    <meta name="description"
+        content="S.M. Zafar, backend and data engineer. Five co-ops building data pipelines and backend systems.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500;600&display=swap"
         rel="stylesheet">
-    <style>
-        :root {
-            color-scheme: light dark;
-            --pitch: #1d4d34;
-            --turf: #24603f;
-            --chalk: #f2f5ee;
-            --bg: light-dark(#f7f9f4, #12301f);
-            --ink: light-dark(#13261b, #e9efe6);
-            --soft: light-dark(#4d6156, #a9bcaf);
-            --line: light-dark(#d5ddd2, #2b4d39);
-            --kit: #ff7a3d
-        }
-
-        :root[data-theme=light] {
-            color-scheme: light
-        }
-
-        :root[data-theme=dark] {
-            color-scheme: dark
-        }
-
-        * {
-            box-sizing: border-box;
-            min-width: 0
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--ink);
-            font: 17px/1.6 Barlow, system-ui, sans-serif;
-            overflow-x: clip
-        }
-
-        h1,
-        h2,
-        h3 {
-            font-family: "Barlow Condensed", Barlow, sans-serif;
-            font-weight: 700;
-            line-height: 1.05;
-            margin: 0
-        }
-
-        a {
-            color: inherit
-        }
-
-        a:focus-visible {
-            outline: 3px solid var(--kit);
-            outline-offset: 3px;
-            border-radius: 4px
-        }
-
-        .wrap {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0 20px
-        }
-
-        @media (prefers-reduced-motion:reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation: none !important;
-                transition: none !important
-            }
-        }
-    </style>
+    <!-- Set before first paint so scroll-reveal elements don't flash -->
+    <script>
+        (function () {
+            var d = document.documentElement, s;
+            d.classList.add('js');
+            try { s = new URLSearchParams(location.search).get('sport') || localStorage.getItem('sport'); } catch (e) {}
+            if (s) d.dataset.sport = s;
+        })();
+    </script>
+    <script type="module" src="/src/main.js"></script>
 </head>
 
 <body>
 
-    <style>
-        .hero {
-            background: var(--pitch);
-            color: var(--chalk)
-        }
-
-        .hero nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 18px 0;
-            gap: 16px;
-            flex-wrap: wrap
-        }
-
-        .hero nav b {
-            font: 700 22px "Barlow Condensed", sans-serif;
-            letter-spacing: .01em
-        }
-
-        .hero nav div {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap
-        }
-
-        .hero nav a {
-            text-decoration: none;
-            font-weight: 500;
-            opacity: .85;
-            padding: 10px 0
-        }
-
-        .hero nav a:hover {
-            opacity: 1;
-            text-decoration: underline
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-            gap: 40px;
-            align-items: center;
-            padding: 28px 0 56px
-        }
-
-        .hero h1 {
-            font-size: clamp(44px, 6vw, 64px)
-        }
-
-        .hero p {
-            font-size: 19px;
-            max-width: 30em;
-            color: #d7e4d8;
-            margin: 18px 0 26px
-        }
-
-        .btns {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            min-height: 46px;
-            padding: 0 20px;
-            border-radius: 999px;
-            font-weight: 600;
-            text-decoration: none;
-            border: 2px solid var(--chalk)
-        }
-
-        .btn.main {
-            background: var(--kit);
-            border-color: var(--kit);
-            color: #1b1208
-        }
-
-        .board {
-            width: 100%;
-            height: auto;
-            display: block
-        }
-
-        .cap {
-            font-size: 14px;
-            color: #b9cdbd;
-            margin-top: 10px
-        }
-
-        @media(max-width:860px) {
-            .grid {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 24px
-            }
-        }
-    </style>
-    <header class="hero">
-        <div class="wrap">
-            <nav>
-                <b>Syed Alam</b>
-                <div><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">Off the clock</a></div>
-            </nav>
-            <div class="grid">
-                <div>
-                    <h1>I build backend systems and data pipelines.</h1>
-                    <p>Five co-ops moving, cleaning and querying data at scale. Graduating in April 2027 and starting a
-                        full-time backend or platform role from May.</p>
-                    <div class="btns">
-                        <a class="btn main" href="https://www.linkedin.com/in/smzalam/">Message me on LinkedIn</a>
-                        <a class="btn" href="https://github.com/smzalam">GitHub</a>
-                    </div>
-                </div>
-                <figure style="margin:0">
-                    <svg class="board" id="board" viewBox="0 0 640 420" role="img" aria-labelledby="bt">
-                        <title id="bt">A tactics board showing five past jobs as players, linked by passes from 2022 to
-                            2026, ending at goal: a full-time role in 2027.</title>
-                        <rect x="0" y="0" width="640" height="420" rx="14" fill="#24603f" />
-                        <g fill="none" stroke="#f2f5ee" stroke-opacity=".55" stroke-width="2">
-                            <rect x="20" y="20" width="600" height="380" rx="4" />
-                            <line x1="320" y1="20" x2="320" y2="400" />
-                            <circle cx="320" cy="210" r="52" />
-                            <rect x="520" y="120" width="100" height="180" />
-                            <rect x="580" y="170" width="40" height="80" />
-                            <rect x="20" y="120" width="100" height="180" />
-                            <path d="M520 168a48 48 0 0 1 0 84" />
-                        </g>
-                        <rect x="620" y="182" width="12" height="56" fill="#f2f5ee" />
-                        <g id="moves"></g>
-                        <g id="players"></g>
-                    </svg>
-                    <figcaption class="cap">The career so far, drawn as a passing move.</figcaption>
-                </figure>
+    <!-- Nav -->
+    <nav id="nav"
+        class="sticky top-0 z-50 bg-pitch/90 text-chalk backdrop-blur-md transition-shadow duration-300 data-[scrolled=true]:shadow-lg data-[scrolled=true]:shadow-black/20">
+        <div class="wrap flex flex-wrap items-center justify-between gap-x-5 gap-y-0 pt-3 pb-1 sm:py-3">
+            <a href="#" class="font-display text-[22px] font-bold tracking-[.01em] no-underline">S.M. Zafar</a>
+            <div class="order-3 flex basis-full flex-wrap gap-5 sm:order-2 sm:ml-auto sm:basis-auto">
+                <a href="#work"
+                    class="relative py-2.5 font-medium no-underline opacity-85 transition-opacity after:absolute after:bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-kit after:transition-transform after:duration-300 hover:opacity-100 hover:after:scale-x-100 aria-[current=true]:opacity-100 aria-[current=true]:after:scale-x-100">Work</a>
+                <a href="#projects"
+                    class="relative py-2.5 font-medium no-underline opacity-85 transition-opacity after:absolute after:bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-kit after:transition-transform after:duration-300 hover:opacity-100 hover:after:scale-x-100 aria-[current=true]:opacity-100 aria-[current=true]:after:scale-x-100">Projects</a>
+                <a href="#about"
+                    class="relative py-2.5 font-medium no-underline opacity-85 transition-opacity after:absolute after:bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-kit after:transition-transform after:duration-300 hover:opacity-100 hover:after:scale-x-100 aria-[current=true]:opacity-100 aria-[current=true]:after:scale-x-100">Off
+                    the clock</a>
             </div>
+            <div id="sport-switch" role="group" aria-label="Choose a sport theme"
+                class="order-2 flex gap-0.5 rounded-full bg-chalk/10 p-1 sm:order-3 sm:gap-1"></div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="bg-pitch text-chalk">
+        <div class="wrap grid grid-cols-1 items-center gap-6 pt-7 pb-14 min-[860px]:grid-cols-[5fr_7fr] min-[860px]:gap-10">
+            <div>
+                <h1 class="animate-fade-up text-[clamp(44px,6vw,64px)]">I build backend systems and data pipelines.</h1>
+                <p class="mt-[18px] mb-[26px] max-w-[30em] animate-fade-up text-[19px] text-chalk-dim [animation-delay:120ms]">
+                    Five co-ops moving, cleaning and querying data at scale. Graduating in April 2027 and starting a
+                    full-time backend or platform role from May.</p>
+                <div class="flex animate-fade-up flex-wrap gap-3 [animation-delay:240ms]">
+                    <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/smzalam/"
+                        class="inline-flex min-h-[46px] items-center rounded-full border-2 border-kit bg-kit px-5 font-semibold text-kit-ink no-underline shadow-lg shadow-black/20 transition duration-200 hover:-translate-y-0.5 hover:brightness-110">Message
+                        me on LinkedIn</a>
+                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/smzalam"
+                        class="inline-flex min-h-[46px] items-center rounded-full border-2 border-chalk px-5 font-semibold no-underline transition duration-200 hover:-translate-y-0.5 hover:bg-chalk hover:text-pitch">GitHub</a>
+                </div>
+            </div>
+
+            <figure class="m-0 animate-fade-up [animation-delay:150ms]">
+                <svg class="board block h-auto w-full" id="board" viewBox="0 0 640 420" role="img"
+                    aria-labelledby="bt">
+                    <title id="bt"></title>
+                    <g id="field"></g>
+                    <g id="target"></g>
+                    <g id="moves"></g>
+                    <g id="ball">
+                        <circle r="7" class="sv-ball" stroke-width="1.5" />
+                    </g>
+                    <g id="players"></g>
+                    <circle id="splash" r="14" class="sv-pass" fill="none" stroke-width="3" />
+                    <text id="fulltime" class="sv-ink" font-family="Barlow Condensed,sans-serif"
+                        font-weight="700" font-size="20" text-anchor="end">2027: full-time</text>
+                </svg>
+                <figcaption class="mt-2.5 flex flex-wrap items-center justify-between gap-3 text-sm text-chalk-muted">
+                    <span><span id="board-caption">The career so far, drawn as a passing move.</span> Tap a player for details.</span>
+                    <button id="replay" type="button"
+                        class="group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-chalk/30 px-3 py-1 font-medium text-chalk transition hover:border-chalk/70">
+                        <svg viewBox="0 0 24 24" class="size-3.5 transition-transform duration-500 group-hover:-rotate-180"
+                            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                            <path d="M3 3v5h5" />
+                        </svg>
+                        Replay
+                    </button>
+                </figcaption>
+            </figure>
         </div>
     </header>
 
-    <style>
-        .sec {
-            padding: 72px 0;
-            border-bottom: 1px solid var(--line)
-        }
-
-        .sec h2 {
-            font-size: clamp(34px, 4.5vw, 46px);
-            margin-bottom: 10px
-        }
-
-        .sec .lede {
-            color: var(--soft);
-            max-width: 36em;
-            margin: 0 0 34px
-        }
-
-        .row {
-            display: grid;
-            grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
-            gap: 24px;
-            padding: 24px 0;
-            border-top: 1px solid var(--line);
-            align-items: baseline
-        }
-
-        .row h3 {
-            font-size: 28px
-        }
-
-        .row .when {
-            color: var(--soft);
-            font-size: 15px;
-            display: block;
-            margin-top: 4px
-        }
-
-        .row p {
-            margin: 0
-        }
-
-        .stat {
-            font: 700 44px/1 "Barlow Condensed", sans-serif;
-            color: var(--kit);
-            text-align: right
-        }
-
-        .stat small {
-            display: block;
-            font: 500 14px/1.3 Barlow, sans-serif;
-            color: var(--soft);
-            margin-top: 6px
-        }
-
-        @media(max-width:760px) {
-            .row {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 8px
-            }
-
-            .stat {
-                text-align: left
-            }
-        }
-    </style>
-    <section class="sec" id="work">
+    <!-- Work -->
+    <section id="work" class="scroll-mt-16 border-b border-line py-18">
         <div class="wrap">
-            <h2>Match report</h2>
-            <p class="lede">The work I'm proudest of from each co-op. Most of the code is private, so here's what it
-                did.</p>
+            <h2 id="report-title" data-reveal class="mb-2.5 text-[clamp(34px,4.5vw,46px)]">Match report</h2>
+            <p data-reveal style="--d:80ms" class="mb-[34px] max-w-[36em] text-soft">The work I'm proudest of from
+                each co-op. Most of the code is private, so here's what it did.</p>
             <div id="rows"></div>
         </div>
     </section>
 
-    <style>
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px
-        }
-
-        .proj {
-            background: var(--pitch);
-            color: var(--chalk);
-            border-radius: 14px;
-            padding: 26px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px
-        }
-
-        .proj h3 {
-            font-size: 30px
-        }
-
-        .proj p {
-            margin: 0;
-            color: #d7e4d8
-        }
-
-        .proj .tags {
-            font-size: 14px;
-            color: #b9cdbd
-        }
-
-        .proj a {
-            font-weight: 600;
-            margin-top: auto;
-            padding: 10px 0
-        }
-
-        .proj.wip {
-            background: transparent;
-            color: var(--ink);
-            border: 2px dashed var(--line)
-        }
-
-        .proj.wip p,
-        .proj.wip .tags {
-            color: var(--soft)
-        }
-    </style>
-    <section class="sec" id="projects">
+    <!-- Projects -->
+    <section id="projects" class="scroll-mt-16 border-b border-line py-18">
         <div class="wrap">
-            <h2>Projects</h2>
-            <p class="lede">Things you can open and poke at.</p>
-            <div class="cards">
-                <article class="proj">
-                    <h3>Tripla Arcade</h3>
-                    <p>A daily multiplayer arcade that rotates between Tic Tac Toe, Connect 4 and a typing race, on
-                        odd-shaped boards with walls and power-ups.</p>
-                    <span class="tags">React, Express, Socket.io, Redis, MongoDB</span>
-                    <a href="https://github.com/smzalam/Tripla-Arcade">See the code</a>
+            <h2 data-reveal class="mb-2.5 text-[clamp(34px,4.5vw,46px)]">Projects</h2>
+            <p data-reveal style="--d:80ms" class="mb-[34px] max-w-[36em] text-soft">Things you can open and poke at.
+            </p>
+            <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-5">
+                <article data-reveal style="--d:0ms"
+                    class="group flex flex-col gap-3 rounded-[14px] bg-pitch p-[26px] text-chalk transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-pitch/40">
+                    <h3 class="text-[30px]">Tripla Arcade</h3>
+                    <p class="text-chalk-dim">A daily multiplayer arcade that rotates between Tic Tac Toe, Connect 4
+                        and a typing race, on odd-shaped boards with walls and power-ups.</p>
+                    <span class="text-sm text-chalk-muted">React, Express, Socket.io, Redis, MongoDB</span>
+                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/smzalam/Tripla-Arcade"
+                        class="mt-auto inline-flex items-center gap-1.5 py-2.5 font-semibold underline decoration-kit decoration-2 underline-offset-4">See
+                        the code <span aria-hidden="true"
+                            class="transition-transform duration-300 group-hover:translate-x-1">→</span></a>
                 </article>
-                <article class="proj">
-                    <h3>BattleWrenches</h3>
-                    <p>A board game running on an STM32 microcontroller, written in C.</p>
-                    <span class="tags">C, STM32, embedded</span>
-                    <a href="https://github.com/smzalam/BattleWrenches-Board-Game-STM32">See the code</a>
+                <article data-reveal style="--d:100ms"
+                    class="group flex flex-col gap-3 rounded-[14px] bg-pitch p-[26px] text-chalk transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-pitch/40">
+                    <h3 class="text-[30px]">BattleWrenches</h3>
+                    <p class="text-chalk-dim">A board game running on an STM32 microcontroller, written in C.</p>
+                    <span class="text-sm text-chalk-muted">C, STM32, embedded</span>
+                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/smzalam/BattleWrenches-Board-Game-STM32"
+                        class="mt-auto inline-flex items-center gap-1.5 py-2.5 font-semibold underline decoration-kit decoration-2 underline-offset-4">See
+                        the code <span aria-hidden="true"
+                            class="transition-transform duration-300 group-hover:translate-x-1">→</span></a>
                 </article>
-                <article class="proj wip">
-                    <h3>Open source: cloud-init</h3>
-                    <p>Adding type annotations to Canonical's cloud-init, the tool that sets up Ubuntu on every major
-                        cloud.</p>
-                    <span class="tags">Python, mypy. In progress</span>
+                <article data-reveal style="--d:200ms"
+                    class="flex flex-col gap-3 rounded-[14px] border-2 border-dashed border-line p-[26px] transition-colors duration-300 hover:border-kit/60">
+                    <h3 class="text-[30px]">Open source: cloud-init</h3>
+                    <p class="text-soft">Adding type annotations to Canonical's cloud-init, the tool that sets up
+                        Ubuntu on every major cloud.</p>
+                    <span class="inline-flex items-center gap-2 text-sm text-soft">
+                        <span class="relative flex size-2">
+                            <span class="absolute inline-flex size-full animate-ping rounded-full bg-kit opacity-75"></span>
+                            <span class="relative inline-flex size-2 rounded-full bg-kit"></span>
+                        </span>
+                        Python, mypy. In progress</span>
                 </article>
             </div>
         </div>
     </section>
 
-    <style>
-        .about {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 40px;
-            align-items: center
-        }
-
-        .about p {
-            font-size: 19px;
-            margin: 0 0 14px;
-            max-width: 32em
-        }
-
-        .mini {
-            width: 100%;
-            max-width: 420px;
-            height: auto;
-            justify-self: end
-        }
-
-        @media(max-width:760px) {
-            .about {
-                grid-template-columns: minmax(0, 1fr)
-            }
-
-            .mini {
-                justify-self: start
-            }
-        }
-    </style>
-    <section class="sec" id="about">
-        <div class="wrap about">
+    <!-- About -->
+    <section id="about" class="scroll-mt-16 border-b border-line py-18">
+        <div class="wrap grid grid-cols-1 items-center gap-10 md:grid-cols-2">
             <div>
-                <h2>Off the clock</h2>
-                <p style="margin-top:16px">I watch way too much sports, and I'm usually the one pausing the game to
-                    figure out why a play worked.</p>
-                <p>It's the same itch as debugging: find the pattern, figure out why it breaks, and fix the setup.</p>
+                <h2 data-reveal class="text-[clamp(34px,4.5vw,46px)]">Off the clock</h2>
+                <p data-reveal style="--d:80ms" class="mt-4 mb-3.5 max-w-[32em] text-[19px]">I watch way too much
+                    sports, and I'm usually the one pausing the game to figure out why a play worked.</p>
+                <p data-reveal style="--d:160ms" class="mb-3.5 max-w-[32em] text-[19px]">It's the same itch as
+                    debugging: find the pattern, figure out why it breaks, and fix the setup.</p>
             </div>
-            <svg class="mini" viewBox="0 0 320 200" role="img"
-                aria-label="A small chalk diagram of a pressing move: three players closing down a ball carrier.">
-                <rect width="320" height="200" rx="12" fill="#1d4d34" />
-                <g fill="none" stroke="#f2f5ee" stroke-opacity=".5" stroke-width="2">
-                    <rect x="12" y="12" width="296" height="176" rx="3" />
-                    <line x1="160" y1="12" x2="160" y2="188" />
-                </g>
-                <g stroke="#ff7a3d" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 7">
-                    <path d="M70 50 Q130 60 180 92" />
-                    <path d="M60 150 Q120 140 178 112" />
-                    <path d="M110 100 L170 102" />
-                </g>
-                <g fill="#ff7a3d">
-                    <circle cx="70" cy="50" r="9" />
-                    <circle cx="60" cy="150" r="9" />
-                    <circle cx="110" cy="100" r="9" />
-                </g>
-                <circle cx="200" cy="102" r="10" fill="#f2f5ee" />
-                <circle cx="214" cy="112" r="4" fill="#f2f5ee" />
-            </svg>
+            <svg id="mini" data-reveal class="mini h-auto w-full max-w-[420px] md:justify-self-end"
+                viewBox="0 0 320 200" role="img"></svg>
         </div>
     </section>
 
-    <style>
-        footer {
-            padding: 40px 0 56px
-        }
-
-        footer .wrap {
-            display: flex;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-            align-items: center
-        }
-
-        footer div {
-            display: flex;
-            gap: 22px;
-            flex-wrap: wrap
-        }
-
-        footer a {
-            font-weight: 600;
-            padding: 10px 0
-        }
-
-        footer span {
-            color: var(--soft);
-            font-size: 15px
-        }
-    </style>
-    <footer>
-        <div class="wrap">
-            <span>Syed Alam</span>
-            <div>
-                <a href="https://www.linkedin.com/in/smzalam/">LinkedIn</a>
-                <a href="https://github.com/smzalam">GitHub</a>
-                <a href="https://devpost.com/smzalam/">Devpost</a>
+    <!-- Footer -->
+    <footer class="pt-10 pb-14">
+        <div class="wrap flex flex-wrap items-center justify-between gap-5">
+            <span class="text-[15px] text-soft">S.M. Zafar</span>
+            <div class="flex flex-wrap gap-[22px]">
+                <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/smzalam/"
+                    class="py-2.5 font-semibold underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-kit">LinkedIn</a>
+                <a target="_blank" rel="noopener noreferrer" href="https://github.com/smzalam"
+                    class="py-2.5 font-semibold underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-kit">GitHub</a>
+                <a target="_blank" rel="noopener noreferrer" href="https://devpost.com/smzalam/"
+                    class="py-2.5 font-semibold underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-kit">Devpost</a>
             </div>
         </div>
     </footer>
 
-    <script>
-        {
-            const jobs = [
-                { co: "CFIA", full: "Canadian Food Inspection Agency", role: "Data Systems Developer", when: "Sep 2022 – Dec 2023", yr: "2022–23", x: 110, y: 300, lx: 0, ly: 42, did: "Sped up a model-management reporting framework and built ingestion for 50K+ XML records.", stat: "24h → 2h", sub: "report generation" },
-                { co: "Genellipse", full: "Genellipse", role: "Software Engineering Intern", when: "May – Aug 2024", yr: "2024", x: 215, y: 120, lx: 0, ly: -28, did: "Rebuilt the company site with code splitting and lazy loading, and deployed ML anomaly detection on AWS Lambda.", stat: "", sub: "" },
-                { co: "NiaHealth", full: "NiaHealth", role: "Software Engineering Intern", when: "Jan – Apr 2025", yr: "2025", x: 300, y: 310, lx: 0, ly: 42, did: "Built an LLM pipeline extracting medical PDF data into SQL, and async ingestion for wearable data from 25+ formats.", stat: "70%", sub: "less manual review" },
-                { co: "Kenna", full: "Kenna", role: "Software Engineering Intern", when: "Jan – Apr 2026", yr: "Winter 2026", x: 410, y: 110, lx: 0, ly: -28, did: "Re-architected a monolithic batch engine into modular stored procedures and stateless services.", stat: "6.7×", sub: "faster batch runs" },
-                { co: "Geotab", full: "Geotab", role: "Software Engineering Intern", when: "Sep – Dec 2026", yr: "Fall 2026", x: 500, y: 250, lx: -10, ly: 44, did: "Owned a notification pipeline into BigQuery from design to production, and bounded a hot telematics lookup.", stat: "98%", sub: "fewer database reads" }
-            ];
-            const goal = { x: 612, y: 210 };
-
-            document.getElementById('rows').innerHTML = jobs.slice().reverse().map(j => `
-    <div class="row">
-      <div><h3>${j.full}</h3><span class="when">${j.role}<br>${j.when}</span></div>
-      <p>${j.did}</p>
-      <div class="stat">${j.stat ? j.stat + `<small>${j.sub}</small>` : ""}</div>
-    </div>`).join('');
-
-            const pts = jobs.map(j => [j.x, j.y]).concat([[goal.x, goal.y]]);
-            let d = '';
-            for (let i = 0; i < pts.length - 1; i++) {
-                const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
-                const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 26;
-                d += `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="#ff7a3d" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 8" marker-end="url(#ah)"/>`;
-            }
-            document.getElementById('moves').innerHTML =
-                `<defs><marker id="ah" viewBox="0 0 10 10" refX="16" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a3d"/></marker></defs>` + d +
-                `<text x="606" y="110" fill="#f2f5ee" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="20" text-anchor="end">2027: full-time</text>`;
-
-            document.getElementById('players').innerHTML = jobs.map((j, i) => `
-    <g>
-      <circle cx="${j.x}" cy="${j.y}" r="17" fill="#f2f5ee"/>
-      <text x="${j.x}" y="${j.y + 6}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="18" fill="#1d4d34">${i + 1}</text>
-      <text x="${j.x + j.lx}" y="${j.y + j.ly}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="20" fill="#f2f5ee">${j.co}</text>
-      <text x="${j.x + j.lx}" y="${j.y + j.ly + (j.ly > 0 ? 18 : -20)}" text-anchor="middle" font-family="Barlow,sans-serif" font-size="13" fill="#cfe0d2">${j.yr}</text>
-    </g>`).join('');
-        }
-    </script>
 </body>
 
 </html>

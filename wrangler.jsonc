@@ -1,0 +1,9 @@
+// Cloudflare Workers config: serves the built site (dist/) as static files.
+// Cloudflare runs `npm run build`, then `npx wrangler deploy`.
+{
+  "name": "smzafar",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+
+@theme {
+  --font-sans: Barlow, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", Barlow, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-fade-up: fade-up 0.8s var(--ease-out-soft) both;
+  --animate-flash: flash 1.8s ease-out;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes flash {
+    0%, 30% { background-color: color-mix(in oklab, var(--color-kit) 16%, transparent); }
+    100% { background-color: transparent; }
+  }
+}
+
+/* Colours come from the active sport theme (and light/dark mode) */
+@theme inline {
+  --color-pitch: var(--pitch);
+  --color-chalk: var(--chalk);
+  --color-chalk-dim: var(--chalk-dim);
+  --color-chalk-muted: var(--chalk-muted);
+  --color-kit: var(--kit);
+  --color-kit-ink: var(--kit-ink);
+  --color-accent: var(--accent);
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+}
+
+@layer base {
+  :root { color-scheme: light dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+
+  * { min-width: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-bg text-ink font-sans text-[17px] leading-[1.6] overflow-x-clip antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display font-bold leading-[1.05];
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--color-kit);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@utility wrap {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* ---------- Scroll reveal (only hides things when JS is running) ---------- */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Tactics board ---------- */
+
+.board .pass.march {
+  animation: march 0.9s linear infinite;
+}
+@keyframes march {
+  to { stroke-dashoffset: -10; }
+}
+
+.board .player { cursor: pointer; }
+.board .player .disc,
+.board .player .ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.board .player .disc { transition: transform 0.25s var(--ease-out-soft); }
+.board .player .body { transition: fill 0.25s; }
+.board .player:hover .disc,
+.board .player:focus-visible .disc { transform: scale(1.12); }
+.board .player:hover .body,
+.board .player:focus-visible .body { fill: var(--kit); }
+.board .player .num { transition: fill 0.25s; }
+.board .player:hover .num,
+.board .player:focus-visible .num { fill: var(--kit-ink); }
+.board .player .ring { opacity: 0; }
+
+.board.is-playing .player { opacity: 0; transition: opacity 0.3s; }
+.board.is-playing .player.on { opacity: 1; }
+.board.is-playing .player.on .disc { animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+.board.is-playing .player.on .ring { animation: ring 0.9s ease-out; }
+
+@keyframes pop {
+  from { transform: scale(0); }
+}
+@keyframes ring {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+
+.js #fulltime {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s, transform 0.6s var(--ease-out-soft);
+}
+.js #fulltime.on { opacity: 1; transform: none; }
+
+/* Where the move ends (goal, hoop, net, bounce mark) */
+#target,
+#splash {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+#target { transition: opacity 0.3s; }
+#target.hit { animation: hit 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.board.is-playing #target.late:not(.hit) { opacity: 0; }
+@keyframes hit {
+  35% { transform: scale(1.4); }
+}
+#splash { opacity: 0; }
+#splash.go { animation: ring 0.9s ease-out; }
+
+/* ---------- "Off the clock" pressing diagram ---------- */
+
+.mini .presser {
+  transition: transform 1.3s var(--ease-out-soft) 0.3s;
+}
+.js .mini:not(.is-in) .presser {
+  transform: translate(var(--dx), var(--dy));
+}
+.mini .runs { transition: opacity 0.8s 0.9s; }
+.js .mini:not(.is-in) .runs { opacity: 0; }
+.mini .ball-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 2s ease-out infinite 1.6s;
+  opacity: 0;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ---------- Sport themes ----------
+   pitch/chalk/kit: hero + buttons. accent: coloured text on the page background.
+   board*: the big diagram. pass: drawn moves. disc: player markers. */
+
+:root,
+:root[data-sport="football"] {
+  --pitch: #1d4d34;
+  --chalk: #f2f5ee;
+  --chalk-dim: #d7e4d8;
+  --chalk-muted: #b9cdbd;
+  --kit: #ff7a3d;
+  --kit-ink: #1b1208;
+  --accent: #ff7a3d;
+  --bg: light-dark(#f7f9f4, #12301f);
+  --ink: light-dark(#13261b, #e9efe6);
+  --soft: light-dark(#4d6156, #a9bcaf);
+  --line: light-dark(#d5ddd2, #2b4d39);
+
+  --board: #24603f;
+  --board-2: #24603f;
+  --lines: #f2f5ee;
+  --lines-op: 0.55;
+  --board-ink: #f2f5ee;
+  --board-soft: #cfe0d2;
+  --pass: #ff7a3d;
+  --disc: #f2f5ee;
+  --disc-ink: #1d4d34;
+  --ball: #f2f5ee;
+  --ball-stroke: #13261b;
+}
+
+:root[data-sport="basketball"] {
+  --pitch: #2b1a12;
+  --chalk: #fbf3ea;
+  --chalk-dim: #ecdccb;
+  --chalk-muted: #cdb6a0;
+  --kit: #ff7a1a;
+  --kit-ink: #1e0f05;
+  --accent: light-dark(#d95f0e, #ff8a33);
+  --bg: light-dark(#faf6f1, #1c120c);
+  --ink: light-dark(#2b1a12, #f3e9df);
+  --soft: light-dark(#6b5444, #c2ab98);
+  --line: light-dark(#e5d9cc, #3d2a1e);
+
+  --board: #c98b52;
+  --board-2: #b8763e;
+  --lines: #fff6ea;
+  --lines-op: 0.9;
+  --board-ink: #2b1a12;
+  --board-soft: #4a2f1d;
+  --pass: #1f3b73;
+  --disc: #fbf3ea;
+  --disc-ink: #2b1a12;
+  --ball: #e8641a;
+  --ball-stroke: #2b1a12;
+}
+
+:root[data-sport="hockey"] {
+  --pitch: #0f2238;
+  --chalk: #eef5fb;
+  --chalk-dim: #cfe0ee;
+  --chalk-muted: #a9c1d6;
+  --kit: #e03a3e;
+  --kit-ink: #ffffff;
+  --accent: light-dark(#c8262b, #ff6a6e);
+  --bg: light-dark(#f4f8fb, #0b1828);
+  --ink: light-dark(#0f2238, #e6eef6);
+  --soft: light-dark(#4a6178, #a3b8cc);
+  --line: light-dark(#d6e1ea, #213954);
+
+  --board: #eef5fa;
+  --board-2: #c5d5e2;
+  --lines: #0f2238;
+  --lines-op: 1;
+  --board-ink: #0f2238;
+  --board-soft: #3d5a78;
+  --pass: #0f2238;
+  --disc: #0f2238;
+  --disc-ink: #eef5fb;
+  --ball: #111111;
+  --ball-stroke: #111111;
+}
+
+:root[data-sport="tennis"] {
+  --pitch: #0f3b4a;
+  --chalk: #f2f7fb;
+  --chalk-dim: #d3e4ec;
+  --chalk-muted: #a6c4d1;
+  --kit: #d4f03c;
+  --kit-ink: #142a10;
+  --accent: light-dark(#5f7a00, #d4f03c);
+  --bg: light-dark(#f5f8f4, #0c2630);
+  --ink: light-dark(#10303b, #e6f0f2);
+  --soft: light-dark(#4b6570, #a3bec8);
+  --line: light-dark(#d5e0e2, #1f4250);
+
+  --board: #4a8a62;
+  --board-2: #2f62a0;
+  --lines: #ffffff;
+  --lines-op: 0.92;
+  --board-ink: #ffffff;
+  --board-soft: #e2edf5;
+  --pass: #d4f03c;
+  --disc: #f2f7fb;
+  --disc-ink: #0f3b4a;
+  --ball: #d4f03c;
+  --ball-stroke: #3a4a10;
+}
+
+/* Outline behind board labels so they stay readable over court lines */
+.board .lbl,
+.board #fulltime {
+  paint-order: stroke;
+  stroke: var(--halo, var(--board));
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+:root[data-sport="tennis"] { --halo: rgb(8 30 50 / 0.45); }
+
+/* SVG paint classes, so drawings follow the theme */
+.sv-board { fill: var(--board); }
+.sv-board2 { fill: var(--board-2); }
+.sv-line { fill: none; stroke: var(--lines); stroke-opacity: var(--lines-op); }
+.sv-net-line { stroke: var(--lines); }
+.sv-solid { fill: var(--lines); }
+.sv-ink { fill: var(--board-ink); }
+.sv-soft { fill: var(--board-soft); }
+.sv-disc { fill: var(--disc); }
+.sv-disc-ink { fill: var(--disc-ink); }
+.sv-pass { stroke: var(--pass); }
+.sv-pass-fill { fill: var(--pass); }
+.sv-ball { fill: var(--ball); stroke: var(--ball-stroke); }
+.sv-hoop { fill: none; stroke: #e2520f; }
+.sv-crease { fill: #9cc7ec; fill-opacity: 0.6; }
+.sv-net { fill: #ffffff; fill-opacity: 0.7; }
+.sv-boards { stroke: #8aa3b8; }
+.ln-red { stroke: #d0343a; }
+.ln-blue { stroke: #2a64b0; }
+.fill-red { fill: #d0343a; }
+.fill-blue { fill: #2a64b0; }
+
+/* Cross-fade between themes (View Transitions API, where supported) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
